@@ -14,7 +14,7 @@ BUILDTMP=./build_tmp
 BGBS_THREADS?=8
 MAKE_THREADS=-j $(BGBS_THREADS)
 
-.PHONY: help all upload fastupload pristine clean
+.PHONY: help all upload fastupload website website-dry pristine clean
 
 BOLD=$(shell tput bold)
 RESET=$(shell tput sgr0)
@@ -85,6 +85,12 @@ upload: pristine all stage
 
 fastupload: all stage
 	rsync -rv -e ssh --delete $(STAGEDIR)/* $(STAGEDIR)/.htaccess $(UPLOADDIR)
+
+website:
+	rsync -rv -e ssh website/ $(UPLOADDIR)
+
+website-dry:
+	rsync -rvn -e ssh website/ $(UPLOADDIR)
 
 pristine: clean
 	rm -rf $(STAGEDIR)
